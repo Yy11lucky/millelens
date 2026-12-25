@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../src/mark.svg" />
+    <title>MilleLens model studio</title>
+    <style>
+      * {
+        margin: 0;
+      }
+      main {
+        display: flex;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vw;
+      }
+      main canvas:not(:only-child) {
+        width: 33.3333vw;
+        height: 33.3333vw;
+      }
+    </style>
+  </head>
+  <body>
+    <main></main>
+    <script type="module" src="./studio.ts"></script>
+  </body>
+</html>

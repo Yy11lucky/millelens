@@ -1,0 +1,158 @@
+/* Screen controls have no role on the printed sheet. */
+@media screen {
+  .card .card-settings {
+    min-width: 0;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .card .card-intro,
+  .card .size-toggle {
+    display: none;
+  }
+  .card .card-settings label,
+  .card .card-help {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    line-height: 1.6;
+  }
+  .card .card-help {
+    color: var(--muted);
+    font-size: 13px;
+    align-items: flex-start;
+  }
+  .card .card-help svg {
+    margin-top: 2px;
+  }
+  .card .card-settings label svg {
+    color: var(--blue);
+  }
+  .card-choice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    justify-content: space-between;
+    min-width: 0;
+    font-size: 14px;
+    color: var(--ink);
+    position: relative;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd9ec;
+  }
+  .card-choice:hover {
+    border-color: #7499de;
+  }
+  .card-choice:focus-within {
+    border-color: #518afa;
+    box-shadow: 0 0 0 4px #2061e812;
+  }
+  /* The native control remains keyboard and touch accessible. Its visual
+     mirror wraps long questions even on browsers with single-line selects. */
+  .card .card-choice select {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    font-size: 16px;
+    opacity: 0;
+  }
+  .card .card-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .card .card-actions .manual-copy {
+    grid-column: 1/-1;
+  }
+  .card .card-actions .btn {
+    padding-inline: 4px;
+    gap: 5px;
+  }
+  .card .generated-card {
+    height: auto;
+    background: #fff;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px #12294c14;
+  }
+}
+@media screen and (max-width: 480px) {
+  .card .card-actions .btn {
+    flex-direction: column;
+    font-size: 12px;
+    min-height: 62px;
+  }
+  .card .card-help {
+    font-size: 12px;
+  }
+  .card .card-actions .muted svg {
+    order: -1;
+  }
+}
+@media screen and (min-width: 900px) {
+  dialog.sheet.card {
+    --preview: clamp(410px, 54dvh, 615px);
+    width: min(94vw, calc(374px + var(--preview)));
+    max-height: 94dvh;
+  }
+  dialog.sheet.card:has(.enlarged) {
+    width: min(94vw, 1094px);
+  }
+  .sheet.card .sheet-body {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 27px;
+    padding: 21px 27px 22px 0;
+    background: linear-gradient(90deg, #fff 320px, #eaf0f8 320px, #f4f7fb);
+    align-items: start;
+    min-height: 485px;
+  }
+  .card .card-settings {
+    position: sticky;
+    top: 98px;
+    padding: 6px 25px 0 28px;
+    gap: 16px;
+  }
+  .card .card-intro {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .card .card-intro .eyebrow {
+    font-size: 12px;
+  }
+  .card .card-intro h3 {
+    font-size: 20px;
+    margin-top: 0;
+    letter-spacing: -0.03em;
+  }
+  .card .card-intro p {
+    line-height: 1.75;
+  }
+  .card .card-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card .card-actions .primary {
+    grid-column: 1/-1;
+    min-height: 46px;
+  }
+  .card .card-settings select {
+    font-size: 14px;
+  }
+  .card .card-help {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .card .size-toggle {
+    display: flex;
+    justify-self: start;
+  }
+}
+@media screen and (max-height: 720px) {
+  .card .card-settings {
+    position: static;
+  }
+  .card .card-intro {
+    display: none;
+  }
+}

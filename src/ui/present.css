@@ -1,0 +1,426 @@
+.present-btn {
+  gap: 7px;
+  font-weight: 630;
+  color: #254372;
+  white-space: nowrap;
+}
+.sheet.present {
+  margin: 0;
+  border-radius: 0;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b1f3c;
+  color: white;
+}
+.sheet.present .sheet-body {
+  padding: 0;
+}
+.theatre {
+  --grid: #8cbcf4;
+  background-color: #091b36;
+  background:
+    radial-gradient(ellipse 58% 94% at 79% 49%, var(--atmosphere, #173e71), transparent),
+    var(--field, #091b36);
+  display: grid;
+  isolation: isolate;
+  position: relative;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  overflow: hidden;
+}
+.theatre .atlas-field {
+  opacity: 0.27;
+}
+.talk-bar,
+.talk-controls,
+.talk-pager,
+.talk-menu,
+.talk-menu button,
+.talk-study,
+.talk-period,
+.ask {
+  display: flex;
+  align-items: center;
+}
+.talk-bar,
+.talk-controls {
+  width: min(94%, 1510px);
+  margin-inline: auto;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  padding: clamp(13px, 2.5vh, 28px) 0;
+}
+.talk-bar {
+  border-bottom: 1px solid #99caff34;
+}
+.talk-bar .brand,
+.talk-bar .brand b {
+  color: white;
+}
+.talk-menu,
+.talk-pager {
+  gap: 12px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.talk-menu button {
+  gap: 9px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #c9daf3;
+  padding: 9px 16px;
+  font-weight: 550;
+  border-radius: 9px;
+}
+.talk-menu button span {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.talk-menu button[aria-current],
+.talk-menu button:hover,
+.theatre .icon:hover:not(:disabled) {
+  background: #acd0ff1f;
+  color: #fff;
+}
+.talk-menu button[aria-current] span {
+  color: #7ff7de;
+}
+.theatre .icon {
+  border: 1px solid #c7dfff52;
+  color: #fff;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+}
+.theatre :focus-visible {
+  outline-color: #88f7d8;
+}
+.slide-scroll:focus-visible {
+  outline: 2px solid #96e9dd;
+  outline-offset: -3px;
+}
+.slide-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  scrollbar-width: thin;
+  scrollbar-color: #bfdfff61 transparent;
+}
+.slide-content {
+  width: min(91%, 1400px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  align-items: center;
+  gap: 5%;
+  padding: 32px 0;
+  animation: lift 0.25s ease-out;
+}
+.talk-study,
+.talk-period {
+  gap: 9px;
+}
+.talk-study {
+  font-size: 16px;
+  color: #89ecdb;
+  font-weight: 670;
+}
+.theatre[data-slide='1'] .talk-study,
+.theatre[data-slide='1'] .talk-gap {
+  color: #ffbf91;
+}
+.slide-intro h2 {
+  font-size: clamp(28px, 2.85vw, 45px);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: white;
+  margin: 19px 0 7px;
+  text-wrap: balance;
+}
+.talk-gap {
+  font-size: clamp(34px, 3.45vw, 55px);
+  display: block;
+  letter-spacing: -0.033em;
+  line-height: 1.35;
+  color: #7af4dc;
+  font-weight: 740;
+}
+.slide-intro .talk-vs {
+  font-size: clamp(16px, 1.4vw, 21px);
+  font-weight: 560;
+  color: #f5f9ff;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+.talk-period {
+  margin: 25px 0 9px;
+  color: #d2e5ff;
+  font-weight: 520;
+}
+.slide-intro .talk-cohort,
+.talk-figure .slide-note {
+  font-size: clamp(14px, 1.17vw, 18px);
+  color: #c6dafa;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.talk-figure .slide-note {
+  margin: 18px 8px 0;
+}
+.talk-figure .compare {
+  color: var(--ink);
+  box-shadow: 0 16px 60px #010e2738;
+}
+.theatre .compare :focus-visible {
+  outline-color: #356fea;
+}
+.theatre .arm-title {
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+.theatre .amount strong {
+  font-size: clamp(34px, 3.25vw, 55px);
+}
+.discussion {
+  display: grid;
+  gap: 22px;
+  position: relative;
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 48px);
+  background: #fff;
+  color: #142746;
+}
+.discussion img {
+  position: absolute;
+  width: 32%;
+  max-height: 42%;
+  object-fit: contain;
+  right: 3%;
+  top: 5%;
+  filter: drop-shadow(0 9px 10px #274e9126);
+}
+.talk-row {
+  padding-right: 30%;
+}
+.talk-row small {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 560;
+}
+.talk-row h3 {
+  font-size: clamp(16px, 1.45vw, 23px);
+  margin: 6px 0;
+}
+.talk-row strong {
+  font-size: clamp(22px, 1.95vw, 32px);
+  letter-spacing: -0.035em;
+  color: var(--blue);
+}
+.talk-row + .talk-row strong {
+  color: var(--amber);
+}
+.discussion p {
+  font-size: 16px;
+}
+.ask {
+  gap: 13px;
+  color: #164880;
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+  font-weight: 680;
+  font-size: clamp(17px, 1.33vw, 21px);
+}
+.talk-controls {
+  border-top: 1px solid #99caff34;
+  padding-bottom: calc(clamp(13px, 2.5vh, 28px) + env(safe-area-inset-bottom, 0px));
+}
+.talk-pager {
+  gap: 18px;
+  font-weight: 610;
+}
+.short-limit {
+  display: none;
+}
+.talk-source {
+  color: #c6d9f5;
+  font-size: 13px;
+  max-width: 37%;
+}
+.talk-controls .btn {
+  background: white;
+  color: var(--navy);
+}
+.talk-controls .btn:hover {
+  background: #d9edff;
+}
+@media (max-width: 1179px) {
+  .present-btn span {
+    display: none;
+  }
+  .talk-menu {
+    position: static;
+    transform: none;
+    gap: 3px;
+  }
+  .talk-menu button {
+    padding: 9px 10px;
+  }
+  .slide-content {
+    gap: 3%;
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  }
+}
+@media (max-width: 1030px) and (min-width: 761px) {
+  .bar:lang(en) nav svg {
+    display: none;
+  }
+  .bar:lang(en) nav {
+    gap: 14px;
+  }
+  .utilities {
+    gap: 5px;
+  }
+  .bar:lang(en) {
+    gap: 16px;
+  }
+  .talk-bar .brand b {
+    display: none;
+  }
+  .talk-menu button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 900px) {
+  .slide-content {
+    max-width: 700px;
+    grid-template-columns: 100%;
+    gap: 22px;
+    padding: 22px 0;
+  }
+  .slide-intro h2 {
+    font-size: 25px;
+    margin: 9px 0 4px;
+  }
+  .talk-gap {
+    font-size: 31px;
+  }
+  .talk-study {
+    font-size: 14px;
+  }
+  .slide-intro .talk-vs {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .talk-period {
+    margin: 9px 0 5px;
+    font-size: 14px;
+  }
+  .talk-menu button span {
+    display: none;
+  }
+  .talk-menu button {
+    font-size: 13px;
+  }
+  .theatre .amount strong {
+    font-size: 32px;
+  }
+  .talk-bar .brand b {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .talk-menu {
+    display: none;
+  }
+  .talk-bar,
+  .talk-controls {
+    padding-block: 10px;
+    width: 92%;
+  }
+  .talk-controls {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .talk-pager {
+    position: static;
+    transform: none;
+    gap: 10px;
+  }
+  .talk-source {
+    display: none;
+  }
+  .short-limit {
+    display: block;
+    color: #b8cce6;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .talk-gap:lang(en) {
+    font-size: clamp(21px, 6.7vw, 29px);
+  }
+  .talk-bar .brand {
+    font-size: 19px;
+  }
+  .theatre .icon {
+    height: 39px;
+    width: 39px;
+  }
+  .slide-content {
+    gap: 18px;
+    width: 92%;
+  }
+  .slide-intro h2 {
+    font-size: 22px;
+  }
+  .slide-intro .talk-cohort,
+  .talk-figure .slide-note {
+    font-size: 13px;
+  }
+  .talk-figure .slide-note {
+    margin: 12px 1px 0;
+  }
+  .talk-controls .btn {
+    min-height: 38px;
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .discussion {
+    gap: 13px;
+    padding: 18px;
+  }
+  .discussion p {
+    font-size: 14px;
+  }
+  .ask {
+    font-size: 15px;
+  }
+  .theatre .amount strong {
+    font-size: 25px;
+  }
+  .theatre .arm-title {
+    font-size: 13px;
+  }
+  .talk-bar .brand {
+    margin: auto 0;
+  }
+}
+@media (max-width: 360px) {
+  .bar:lang(en) .utilities .btn.ink svg {
+    display: none;
+  }
+  .bar .utilities .present-btn,
+  .bar .utilities .globe {
+    min-width: 34px;
+    padding: 6px;
+  }
+  .theatre .amount strong {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-content {
+    animation: none;
+  }
+}

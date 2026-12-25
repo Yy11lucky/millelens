@@ -1,0 +1,16 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+artifacts/
+release/
+__pycache__/
+.ruff_cache/
+.venv/
+.DS_Store
+.env*
+*.local
+*.log
+.vscode/
+.idea/
+*.tsbuildinfo

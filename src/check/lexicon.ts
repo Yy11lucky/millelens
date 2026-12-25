@@ -1,0 +1,98 @@
+// Authored concept phrases. These are not excerpts from patient records.
+// Different names for a symptom do not imply clinical interchangeability.
+// A lexical match only proposes a topic for the reviewer.
+import type { Study } from '../core/evidence.ts'
+type TopicAliases = Record<
+  Study['id'],
+  readonly [primary: readonly string[], safety: readonly string[]]
+>
+export const phrases: TopicAliases = {
+  SELECT: [
+    [
+      '主要心血管事件',
+      '心血管复合终点',
+      '发生严重心血管不良事件',
+      '心血管主要结局',
+      '心血管事件风险',
+      '心血管复合事件',
+      'major adverse cardiovascular events',
+      'cardiovascular composite endpoint',
+      'MACE',
+      'serious cardiovascular event',
+      'major cardiovascular outcome',
+      'major cardiovascular events',
+      'major cardiovascular event',
+    ],
+    [
+      '因不良事件永久停药',
+      '因为副作用终止使用研究药物',
+      '因不良反应而停止治疗',
+      '永久停止试验用药',
+      '不能耐受导致停药',
+      '中止治疗',
+      '永久停药',
+      'discontinued study medication',
+      'permanent discontinuation',
+      'stopped treatment for side effects',
+      'withdrawal due to adverse events',
+      'stopping the trial product',
+    ],
+  ],
+  'DAPA-CKD': [
+    [
+      '肾脏与心血管复合结局',
+      '肾脏复合终点',
+      '肾脏和心血管死亡复合终点',
+      '肾功能恶化或死亡',
+      '肾脏病进展复合事件',
+      'kidney and cardiovascular outcomes',
+      'kidney composite outcome',
+      'kidney disease progression or death',
+      'renal composite endpoint',
+      'kidney failure or cardiovascular death',
+    ],
+    [
+      '容量不足事件',
+      '体液不足',
+      '血容量下降',
+      '血容量不足事件',
+      '低血容量',
+      '容量耗竭',
+      '体液容量减少',
+      '容量不足',
+      'volume depletion',
+      'insufficient circulating volume',
+      'hypovolemia',
+      'depleted blood volume',
+      'hypovolaemia',
+    ],
+  ],
+  POINT: [
+    [
+      '主要缺血事件',
+      '主要缺血性血管事件',
+      '缺血性复合终点',
+      '主要缺血风险',
+      '缺血相关事件',
+      '缺血性结局',
+      'major ischemic events',
+      'ischemic vascular event',
+      'major ischaemic outcomes',
+      'composite ischemic endpoint',
+    ],
+    [
+      '大出血',
+      '主要出血事件',
+      '发生严重出血',
+      '重度出血',
+      '重大出血结局',
+      '大出血风险',
+      '严重出血事件',
+      'major hemorrhage',
+      'major haemorrhage',
+      'major bleeding events',
+      'severe bleeding',
+      'serious bleed',
+    ],
+  ],
+}

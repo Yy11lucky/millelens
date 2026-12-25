@@ -1,0 +1,459 @@
+.is-plate .under-glow {
+  opacity: 0.37;
+}
+.is-plate .dial {
+  opacity: 0.36;
+}
+.atlas-expand {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+  border-radius: 20px;
+}
+.atlas-image {
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 17px 17px #0a122952);
+}
+.atlas-expand .atlas-image {
+  width: 85%;
+  height: 90%;
+  object-fit: contain;
+  position: absolute;
+  top: 5%;
+  left: 4.5%;
+  transition: transform 0.4s;
+}
+.is-plate[data-organ='brain'] .atlas-image {
+  height: 87%;
+  top: 6.5%;
+}
+.atlas-expand:focus-visible {
+  outline-offset: -5px;
+}
+.atlas-expand:hover .atlas-image {
+  transform: scale(1.025);
+}
+.plate-fullscreen,
+.switch-medium {
+  position: absolute;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  gap: 7px;
+  box-shadow: inset 0 0 0 1px #c8e3ff59;
+  color: #f7fbff;
+  background: #0c244670;
+  backdrop-filter: blur(12px);
+}
+.plate-fullscreen {
+  top: 22px;
+  padding: 10px;
+}
+.plate-fullscreen svg,
+.switch-medium svg {
+  width: 18px;
+  height: 18px;
+}
+.switch-medium {
+  bottom: 20px;
+  min-height: 38px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1.35;
+}
+.atlas-expand:hover .plate-fullscreen,
+.switch-medium:hover {
+  color: #112e51;
+  background: white;
+}
+.plate-origin {
+  position: absolute;
+  bottom: 25px;
+  left: 3%;
+  color: #d1e1f8;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.plate-origin span {
+  font-weight: 550;
+}
+@media (max-width: 1200px) {
+  .plate-origin span {
+    display: none;
+  }
+}
+@media (min-width: 1201px) {
+  .is-plate[data-organ='brain'] .plate-origin span {
+    display: none;
+  }
+}
+.hero .specimen:has(.to-plate) .model-tip {
+  right: unset;
+  left: 3%;
+  max-width: none;
+}
+.hero .specimen[data-organ='brain'] .model-tip {
+  display: none;
+}
+.sheet.atlas {
+  width: min(1080px, 96vw);
+  max-height: 94dvh;
+  background: #0e2342;
+  color: white;
+  overflow: hidden;
+}
+.sheet.atlas .sheet-body {
+  padding: 0;
+}
+.sheet-plate {
+  height: min(1000px, 94dvh);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse 67% 65% at 50% 46%,
+    var(--atmosphere, #214d7a),
+    var(--field, #0b1c38)
+  );
+}
+.sheet-plate :focus-visible {
+  outline-color: #7ff5e8;
+}
+.plate-title,
+.plate-footer,
+.plate-zoom,
+.view-zones,
+.plate-instructions,
+.plate-instructions a {
+  display: flex;
+  align-items: center;
+}
+.plate-title,
+.plate-footer,
+.plate-instructions {
+  justify-content: space-between;
+  gap: 14px;
+}
+.plate-title,
+.plate-footer {
+  padding: 17px clamp(17px, 3vw, 34px);
+  background: #0616334d;
+}
+.plate-title {
+  border-bottom: 1px solid #aec8ed38;
+}
+.plate-title h2 {
+  color: white;
+  font-size: 21px;
+  font-weight: 620;
+}
+.plate-title small,
+.plate-instructions,
+.plate-instructions a {
+  font-size: 13px;
+  color: #c4d8f4;
+}
+.plate-title small {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.plate-viewport {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+  outline-offset: -4px;
+  cursor: zoom-in;
+}
+.plate-viewport[data-scaled='true'] {
+  cursor: grab;
+}
+.plate-viewport[data-scaled='true'][data-dragging='true'] {
+  cursor: grabbing;
+}
+.plate-viewport .atlas-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+}
+.plate-viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#d9eaff2c 0.85px, transparent 1px) 0 0/20px 20px;
+  mask-image: linear-gradient(90deg, #0008, transparent 40%, transparent 60%, #0008);
+}
+.plate-footer {
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  border-top: 1px solid #cdeafa33;
+}
+.view-zones,
+.plate-zoom {
+  gap: 7px;
+  line-height: 1.4;
+}
+.view-zones button,
+.sheet-plate .icon {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #c0d9fc3b;
+  background: #d4edff0d;
+  color: #ecf5ff;
+  transition: background 0.2s;
+}
+.view-zones button {
+  padding: 8px 14px;
+  min-height: 38px;
+  font-size: 14px;
+  font-weight: 570;
+}
+.view-zones button:hover,
+.sheet-plate .icon:hover:not(:disabled) {
+  background: #d4edff22;
+}
+.view-zones button[aria-pressed='true'] {
+  background: #eaf6ff;
+  color: #163050;
+}
+.plate-zoom output {
+  font-size: 14px;
+  width: 55px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.plate-instructions {
+  width: 100%;
+  line-height: 1.45;
+}
+.plate-instructions a {
+  gap: 5px;
+  color: white;
+  text-decoration: none;
+}
+.plate-instructions a:hover {
+  text-decoration: underline;
+}
+.plate-title .icon {
+  flex: none;
+}
+@media (max-width: 1100px) {
+  .plate-fullscreen,
+  .switch-medium {
+    right: 15px;
+  }
+  .switch-medium {
+    bottom: 16px;
+    padding: 8px 10px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .plate-origin {
+    bottom: 18px;
+    font-size: 11px;
+  }
+  .plate-fullscreen {
+    top: 16px;
+    padding: 9px;
+  }
+  .view-zones {
+    gap: 6px;
+  }
+  .view-zones button {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 661px) and (max-width: 870px) {
+  .hero .to-plate {
+    left: 12px;
+    right: auto;
+    bottom: 12px;
+  }
+  .is-plate .atlas-image,
+  .is-plate[data-organ='brain'] .atlas-image {
+    top: 2%;
+    height: 81%;
+    left: 5%;
+    width: 88%;
+  }
+  .plate-origin {
+    left: 10%;
+    bottom: 21px;
+  }
+}
+@media (max-width: 770px) {
+  .plate-title,
+  .plate-footer {
+    padding: 13px 16px;
+  }
+  .plate-title h2 {
+    font-size: 18px;
+  }
+  .plate-title small,
+  .plate-instructions,
+  .plate-instructions a {
+    font-size: 12px;
+  }
+  .view-zones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .view-zones button {
+    padding: 7px 3px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    text-wrap: balance;
+  }
+  .plate-zoom {
+    margin-inline: auto;
+  }
+  .plate-instructions {
+    gap: 6px;
+  }
+  .plate-instructions a {
+    flex: none;
+  }
+}
+@media (max-width: 660px) {
+  .switch-medium {
+    bottom: 2px;
+    right: 12px;
+    min-height: 33px;
+    gap: 4px;
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+  .plate-fullscreen {
+    right: 12px;
+    top: 0;
+  }
+  .plate-fullscreen svg {
+    width: 16px;
+    height: 16px;
+  }
+  .switch-medium svg {
+    width: 15px;
+    height: 15px;
+  }
+  .atlas-expand .atlas-image,
+  .is-plate[data-organ='brain'] .atlas-image {
+    left: 12%;
+    width: 76%;
+    height: 94%;
+    top: 3%;
+  }
+  .is-plate[data-organ='brain'] .atlas-image {
+    height: 90%;
+    top: 5%;
+  }
+  .hero .specimen .model-tip {
+    display: none;
+  }
+  .plate-origin {
+    left: 14px;
+    bottom: 8px;
+    font-size: 10px;
+  }
+  .sheet.atlas {
+    width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .sheet.atlas .sheet-body {
+    padding: 0;
+  }
+  .sheet-plate {
+    height: 100dvh;
+  }
+  .plate-footer {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-height: 530px) and (min-width: 510px) {
+  .plate-title {
+    padding: 6px 12px;
+  }
+  .plate-title div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .plate-title h2 {
+    font-size: 15px;
+  }
+  .plate-title small {
+    font-size: 11px;
+    margin: 0;
+  }
+  .plate-instructions {
+    display: none;
+  }
+  .plate-footer {
+    padding: 7px 12px;
+    gap: 6px;
+  }
+  .view-zones {
+    display: flex;
+    width: auto;
+    flex: 1;
+  }
+  .view-zones button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .plate-zoom {
+    gap: 3px;
+  }
+  .plate-zoom output {
+    font-size: 12px;
+    width: 40px;
+  }
+}
+@media (max-height: 540px) and (max-width: 690px) {
+  .view-zones {
+    width: auto;
+    flex: 1;
+    display: flex;
+  }
+  .view-zones button {
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+  .plate-zoom .icon {
+    min-width: 30px;
+    padding: 3px;
+  }
+  .plate-zoom .icon:last-child {
+    display: none;
+  }
+  .plate-zoom {
+    gap: 2px;
+  }
+  .plate-instructions {
+    display: none;
+  }
+  .plate-title small {
+    display: none;
+  }
+  .plate-title h2 {
+    font-size: 14px;
+  }
+  .plate-title,
+  .plate-footer {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+}
