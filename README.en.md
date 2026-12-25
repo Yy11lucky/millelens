@@ -1,5 +1,7 @@
 # MilleLens · 千人镜
 
+**[Offline app](https://github.com/Yy11lucky/millelens/releases/download/v1.1.0/MilleLens.html) · [71-second demo](https://github.com/Yy11lucky/millelens/releases/download/v1.1.0/MilleLens-demo.mp4) · [Anatomy preview](https://github.com/Yy11lucky/millelens/releases/download/v1.1.0/MilleLens-atlas-preview.png) · [All downloads](https://github.com/Yy11lucky/millelens/releases/tag/v1.1.0)**
+
 [中文](README.md) · [Evidence ledger](docs/EVIDENCE.md) · [Evaluation notes](docs/EVALUATION.md) · [Procedural models](modeling/README.md)
 
 **How many people in each trial arm experienced the outcome?**

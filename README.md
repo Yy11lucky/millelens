@@ -6,6 +6,8 @@
 
 **同样是 1,000 人，研究里的两组各发生了什么？**
 
+**[下载离线应用](https://github.com/Yy11lucky/millelens/releases/download/v1.1.0/MilleLens.html) · [观看 71 秒演示](https://github.com/Yy11lucky/millelens/releases/download/v1.1.0/MilleLens-demo.mp4) · [查看仿真图](https://github.com/Yy11lucky/millelens/releases/download/v1.1.0/MilleLens-atlas-preview.png) · [全部下载](https://github.com/Yy11lucky/millelens/releases/tag/v1.1.0)**
+
 [English](README.en.md)　·　[1.1 更新](CHANGELOG.md)　·　[核对原始数据](docs/EVIDENCE.md)　·　[核查器评测](docs/EVALUATION.md)　·　[重建三维模型](modeling/README.md)
 
 </div>
